@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cametrissshenelle.com | Apostle Cametriss Shenelle Ministries</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;0,900;1,600;1,700&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+:root{
+  --pk:#e91e8c;--pkd:#c2185b;--pkm:#f06292;
+  --gold:#d4a843;--goldt:#f5d78e;
+  --white:#fff8f9;--dark:#1a0a10;
+  --spk:rgba(233,30,140,0.25);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--dark);color:var(--white);font-family:'Cormorant Garamond',serif;font-weight:600;overflow-x:hidden;}
+/* BACKGROUND ORBS */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.15;animation:drift 12s ease-in-out infinite alternate;}
+.o1{width:600px;height:600px;background:var(--pk);top:-100px;left:-100px;}
+.o2{width:400px;height:400px;background:var(--gold);top:40%;right:-80px;animation-delay:-4s;}
+.o3{width:500px;height:500px;background:var(--pkd);bottom:-100px;left:30%;animation-delay:-8s;}
+.o4{width:300px;height:300px;background:#ff4081;top:60%;left:10%;animation-delay:-2s;}
+.lines{position:absolute;inset:0;opacity:0.04;background:repeating-linear-gradient(-45deg,transparent,transparent 60px,var(--pk) 60px,var(--pk) 61px);}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(40px,30px)}}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:18px 50px;background:rgba(26,10,16,0.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(233,30,140,0.2);}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;color:var(--goldt);}
+.logo span{color:var(--pk);}
+.logo small{font-size:0.48rem;color:rgba(245,215,142,0.4);letter-spacing:0.06em;}
+.nav-links{display:flex;gap:20px;list-style:none;}
+.nav-links a{font-size:0.6rem;letter-spacing:0.18em;font-weight:700;text-transform:uppercase;color:rgba(255,248,249,0.65);text-decoration:none;transition:color 0.3s;font-family:'Josefin Sans',sans-serif;}
+.nav-links a:hover{color:var(--pk);}
+.nav-btn{background:linear-gradient(135deg,var(--pk),var(--pkd));color:white;padding:10px 22px;border:none;border-radius:2px;font-family:'Josefin Sans',sans-serif;font-size:0.62rem;letter-spacing:0.18em;font-weight:700;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-block;transition:transform 0.2s;}
+.nav-btn:hover{transform:translateY(-2px);}
+.mob-btn{display:none;background:none;border:none;color:var(--pkm);font-size:1.5rem;cursor:pointer;}
+@media(max-width:900px){.nav-links{display:none;}.mob-btn{display:block;}nav{padding:16px 20px;}}
+/* MOBILE NAV */
+.mob-nav{display:none;position:fixed;inset:0;z-index:200;background:rgba(26,10,16,0.98);flex-direction:column;align-items:center;justify-content:center;gap:28px;}
+.mob-nav.open{display:flex;}
+.mob-nav a{font-size:1.1rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--white);text-decoration:none;font-family:'Josefin Sans',sans-serif;}
+.mob-nav a:hover{color:var(--pk);}
+.mob-close{position:absolute;top:22px;right:22px;background:none;border:none;color:var(--pkm);font-size:1.8rem;cursor:pointer;}
+/* SECTIONS */
+section{position:relative;z-index:1;}
+.si{max-width:1200px;margin:0 auto;padding:100px 40px;}
+@media(max-width:768px){.si{padding:70px 20px;}}
+.slabel{font-size:0.6rem;letter-spacing:0.35em;text-transform:uppercase;font-weight:700;color:var(--pk);margin-bottom:14px;font-family:'Josefin Sans',sans-serif;}
+.stitle{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4.5vw,3.5rem);font-weight:900;color:var(--white);line-height:1.05;margin-bottom:22px;}
+.stitle em{font-style:italic;color:var(--goldt);}
+.sbody{font-size:1rem;line-height:1.85;color:rgba(255,248,249,0.68);font-family:'Cormorant Garamond',serif;font-weight:600;}
+.btn-p{background:linear-gradient(135deg,var(--pk),var(--pkd));color:white;padding:15px 38px;border:none;border-radius:2px;font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.2em;font-weight:700;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 4px 28px var(--spk);transition:transform 0.2s;}
+.btn-p:hover{transform:translateY(-3px);}
+/* HERO */
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 40px 80px;overflow:hidden;}
+.hero-bg-img{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=1600&q=75&fit=crop') center/cover no-repeat;opacity:0.18;filter:saturate(0.5);}
+.badge{font-size:0.62rem;letter-spacing:0.3em;text-transform:uppercase;font-weight:600;color:var(--gold);border:1px solid var(--gold);padding:6px 20px;border-radius:30px;margin-bottom:32px;position:relative;z-index:2;font-family:'Josefin Sans',sans-serif;animation:fadeUp 0.8s 0.2s both;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,7.5vw,8rem);font-weight:900;line-height:0.95;position:relative;z-index:2;animation:fadeUp 0.9s 0.4s both;}
+.hero h1 .nl{display:block;background:linear-gradient(90deg,var(--pk),var(--goldt),var(--pkm));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero h1 .ml{display:block;color:var(--white);font-style:italic;font-weight:300;font-size:0.52em;letter-spacing:0.1em;}
+.hero-sub{margin-top:24px;font-size:0.9rem;letter-spacing:0.1em;color:rgba(255,248,249,0.5);max-width:460px;position:relative;z-index:2;animation:fadeUp 0.9s 0.6s both;font-family:'Josefin Sans',sans-serif;font-weight:400;}
+.hero-btns{margin-top:44px;position:relative;z-index:2;animation:fadeUp 0.9s 0.8s both;}
+.scroll-wrap{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:0.56rem;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,248,249,0.22);font-family:'Josefin Sans',sans-serif;}
+.scroll-line{width:1px;height:56px;background:linear-gradient(to bottom,var(--pk),transparent);animation:sp 2s ease-in-out infinite;}
+@keyframes sp{0%,100%{opacity:0.4}50%{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+/* TICKER */
+.ticker{background:linear-gradient(135deg,var(--pkd),#8e0038);padding:16px 0;overflow:hidden;position:relative;z-index:1;border-top:1px solid rgba(255,255,255,0.08);border-bottom:1px solid rgba(255,255,255,0.08);}
+.ticker-track{display:flex;gap:60px;width:max-content;animation:tick 35s linear infinite;font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;font-weight:700;color:var(--goldt);font-family:'Josefin Sans',sans-serif;}
+.ticker-track span::before{content:'✦';margin-right:20px;color:white;}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* BIO */
+#bio{background:rgba(255,255,255,0.02);}
+.bio-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+@media(max-width:768px){.bio-grid{grid-template-columns:1fr;gap:40px;}}
+.bio-img-wrap{position:relative;}
+.bio-ph{width:100%;aspect-ratio:3/4;border-radius:4px;background:linear-gradient(145deg,#3d0929,#1a0a10);border:1px solid rgba(233,30,140,0.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer;position:relative;overflow:hidden;transition:border-color 0.3s;}
+.bio-ph:hover{border-color:var(--pk);}
+.bio-ph input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.bio-ph .icon{font-size:2.5rem;pointer-events:none;}
+.bio-ph .txt{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,248,249,0.35);pointer-events:none;font-family:'Josefin Sans',sans-serif;}
+.bio-ph img.uploaded{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.acc-tl{position:absolute;top:-14px;left:-14px;width:70px;height:70px;border-top:2px solid var(--gold);border-left:2px solid var(--gold);}
+.acc-br{position:absolute;bottom:-14px;right:-14px;width:70px;height:70px;border-bottom:2px solid var(--pk);border-right:2px solid var(--pk);}
+.sig{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.9rem;color:var(--goldt);margin-top:28px;}
+/* DAILY WORD */
+#words{background:linear-gradient(180deg,rgba(194,24,91,0.07),transparent);}
+.wcard{background:linear-gradient(135deg,rgba(233,30,140,0.1),rgba(212,168,67,0.06));border:1px solid rgba(233,30,140,0.22);border-radius:4px;padding:52px;text-align:center;max-width:780px;margin:0 auto;position:relative;overflow:hidden;}
+.wcard::before{content:'\201C';font-family:'Cormorant Garamond',serif;font-size:16rem;color:rgba(233,30,140,0.05);position:absolute;top:-50px;left:16px;line-height:1;}
+.w-date{font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;font-family:'Josefin Sans',sans-serif;}
+.w-verse{font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,2.8vw,2.1rem);font-style:italic;line-height:1.5;color:var(--white);position:relative;z-index:1;}
+.w-ref{font-size:0.7rem;letter-spacing:0.2em;color:var(--pkm);margin-top:18px;font-family:'Josefin Sans',sans-serif;}
+.w-nav{display:flex;justify-content:center;gap:14px;margin-top:36px;}
+.w-nav button{background:transparent;border:1px solid rgba(255,255,255,0.2);color:white;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:1rem;transition:all 0.3s;}
+.w-nav button:hover{border-color:var(--pk);color:var(--pk);}
+/* EVENTS */
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;margin-top:52px;}
+.ev-card{background:rgba(255,255,255,0.03);border:1px solid rgba(233,30,140,0.18);border-radius:4px;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;}
+.ev-card:hover{transform:translateY(-8px);box-shadow:0 20px 56px rgba(233,30,140,0.2);}
+.ev-img{width:100%;height:200px;background:linear-gradient(135deg,#3d0929,#1a0a10);display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative;overflow:hidden;}
+.ev-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(26,10,16,0.8),transparent);z-index:1;}
+.ev-img input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:3;}
+.ev-upbtn{position:absolute;bottom:10px;right:10px;z-index:2;background:rgba(233,30,140,0.8);border:none;color:white;padding:5px 11px;font-size:0.58rem;cursor:pointer;border-radius:2px;font-family:'Josefin Sans',sans-serif;}
+.ev-body{padding:26px;}
+.ev-date{font-size:0.58rem;letter-spacing:0.2em;font-weight:700;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-family:'Josefin Sans',sans-serif;}
+.ev-title{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--white);margin-bottom:8px;}
+.ev-loc{font-size:0.72rem;color:rgba(255,248,249,0.42);}
+.ev-note{font-size:0.68rem;color:rgba(255,248,249,0.32);margin-top:6px;}
+/* BOOKING */
+#booking{background:linear-gradient(180deg,transparent,rgba(194,24,91,0.05),transparent);}
+.fcard{background:rgba(255,255,255,0.03);border:1px solid rgba(233,30,140,0.18);border-radius:4px;padding:56px;max-width:780px;margin:52px auto 0;}
+@media(max-width:768px){.fcard{padding:28px 20px;}}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+@media(max-width:600px){.fg{grid-template-columns:1fr;}}
+.fgr{display:flex;flex-direction:column;gap:7px;}
+.fgr.full{grid-column:1/-1;}
+.fgr label{font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;font-weight:700;color:var(--pkm);font-family:'Josefin Sans',sans-serif;}
+.fgr input,.fgr select,.fgr textarea{background:rgba(255,255,255,0.04);border:1px solid rgba(233,30,140,0.2);border-radius:2px;padding:13px 16px;color:var(--white);font-family:'Cormorant Garamond',serif;font-size:1rem;outline:none;width:100%;transition:border-color 0.3s;}
+.fgr input:focus,.fgr select:focus,.fgr textarea:focus{border-color:var(--pk);}
+.fgr select option{background:#1a0a10;}
+.fgr textarea{resize:vertical;min-height:95px;}
+.f-success{display:none;text-align:center;padding:36px;}
+.f-success .ck{font-size:2.8rem;margin-bottom:14px;}
+.f-success p{color:var(--goldt);font-family:'Cormorant Garamond',serif;font-size:1.35rem;}
+/* PRAYER */
+#prayer{background:rgba(255,255,255,0.015);}
+.pcard{background:linear-gradient(135deg,rgba(233,30,140,0.07),rgba(212,168,67,0.04));border:1px solid rgba(233,30,140,0.18);border-radius:4px;padding:56px;max-width:780px;margin:52px auto 0;}
+@media(max-width:768px){.pcard{padding:28px 20px;}}
+.pintro{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.25rem;color:rgba(255,248,249,0.65);text-align:center;margin-bottom:36px;line-height:1.7;}
+.plist{max-height:280px;overflow-y:auto;margin-bottom:28px;}
+.pitem{border-bottom:1px solid rgba(255,255,255,0.06);padding:14px 0;display:flex;gap:14px;}
+.pitem .pn{font-size:0.67rem;letter-spacing:0.15em;color:var(--gold);text-transform:uppercase;margin-bottom:4px;font-family:'Josefin Sans',sans-serif;}
+.pitem .pt{font-size:0.9rem;color:rgba(255,248,249,0.58);}
+/* SOCIALS */
+#socials{background:rgba(255,255,255,0.015);}
+.soc-grid{display:flex;gap:22px;margin-top:52px;flex-wrap:wrap;justify-content:center;}
+.soc-card{flex:1;min-width:180px;max-width:240px;background:rgba(255,255,255,0.04);border:1px solid rgba(233,30,140,0.18);border-radius:4px;padding:36px 24px;text-align:center;text-decoration:none;color:var(--white);transition:transform 0.3s,box-shadow 0.3s;}
+.soc-card:hover{transform:translateY(-8px);box-shadow:0 18px 46px var(--spk);}
+.soc-icon{font-size:2.6rem;margin-bottom:14px;display:block;}
+.soc-name{font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;font-weight:700;color:var(--pkm);margin-bottom:5px;font-family:'Josefin Sans',sans-serif;}
+.soc-handle{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--goldt);}
+/* MERCH */
+#merch{background:linear-gradient(180deg,rgba(194,24,91,0.06),transparent);}
+.m-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:26px;margin-top:52px;}
+.mcard{background:rgba(255,255,255,0.03);border:1px solid rgba(233,30,140,0.14);border-radius:4px;overflow:hidden;transition:transform 0.35s,box-shadow 0.35s;}
+.mcard:hover{transform:translateY(-10px);box-shadow:0 22px 64px rgba(233,30,140,0.2);}
+.m-img{width:100%;aspect-ratio:1/1;background:linear-gradient(145deg,#111,#1a0a10);display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative;overflow:hidden;}
+.m-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.m-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(26,10,16,0.6),transparent);}
+.m-body{padding:22px;}
+.m-cat{font-size:0.55rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--pkm);font-weight:700;margin-bottom:5px;font-family:'Josefin Sans',sans-serif;}
+.m-name{font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--white);margin-bottom:7px;}
+.m-desc{font-size:0.85rem;color:rgba(255,248,249,0.42);line-height:1.7;margin-bottom:16px;}
+.m-sizes{display:flex;gap:5px;margin-bottom:14px;flex-wrap:wrap;}
+.szo{background:transparent;border:1px solid rgba(255,255,255,0.15);color:rgba(255,248,249,0.5);padding:4px 11px;border-radius:2px;font-size:0.62rem;font-family:'Josefin Sans',sans-serif;cursor:pointer;transition:all 0.2s;}
+.szo:hover,.szo.sel{background:var(--pkd);border-color:var(--pk);color:white;}
+.m-foot{display:flex;justify-content:space-between;align-items:center;}
+.m-price{font-family:'Cormorant Garamond',serif;font-size:1.45rem;color:var(--goldt);font-weight:700;}
+.m-buy{background:linear-gradient(135deg,var(--pk),var(--pkd));border:none;color:white;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1rem;transition:transform 0.2s;display:flex;align-items:center;justify-content:center;text-decoration:none;}
+.m-buy:hover{transform:scale(1.15);}
+/* ACCOUNT */
+#account{background:linear-gradient(180deg,transparent,rgba(194,24,91,0.07),transparent);}
+.a-tabs{display:flex;max-width:680px;margin:36px auto 0;border:1px solid rgba(233,30,140,0.28);border-radius:4px;overflow:hidden;}
+.a-tab{flex:1;padding:15px;text-align:center;cursor:pointer;font-size:0.65rem;letter-spacing:0.2em;font-weight:700;text-transform:uppercase;background:transparent;color:rgba(255,248,249,0.45);transition:all 0.3s;border:none;font-family:'Josefin Sans',sans-serif;}
+.a-tab.act{background:linear-gradient(135deg,var(--pk),var(--pkd));color:white;}
+.a-form{display:none;max-width:680px;margin:0 auto;}
+.a-form.vis{display:block;}
+.acard{background:rgba(255,255,255,0.03);border:1px solid rgba(233,30,140,0.18);border-top:none;border-radius:0 0 4px 4px;padding:44px;}
+@media(max-width:768px){.acard{padding:24px 16px;}}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px;}
+@media(max-width:600px){.perks{grid-template-columns:1fr;}}
+.perk{text-align:center;padding:22px 14px;background:rgba(233,30,140,0.05);border-radius:4px;}
+.perk .pi{font-size:1.6rem;margin-bottom:9px;}
+.perk p{font-size:0.72rem;color:rgba(255,248,249,0.48);line-height:1.6;font-family:'Josefin Sans',sans-serif;}
+.mlist{max-width:680px;margin:28px auto 0;background:rgba(255,255,255,0.03);border:1px solid rgba(233,30,140,0.18);border-radius:4px;overflow:hidden;display:none;}
+.mlist-hd{padding:14px 22px;background:rgba(233,30,140,0.09);font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--pkm);font-weight:700;font-family:'Josefin Sans',sans-serif;}
+.mitem{padding:13px 22px;border-bottom:1px solid rgba(255,255,255,0.05);display:flex;justify-content:space-between;font-size:0.85rem;color:rgba(255,248,249,0.65);}
+/* DONATE */
+#donate{background:linear-gradient(135deg,rgba(194,24,91,0.1),transparent);}
+.don-inner{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+@media(max-width:768px){.don-inner{grid-template-columns:1fr;gap:40px;}}
+.don-card{background:rgba(255,255,255,0.04);border:1px solid rgba(212,168,67,0.28);border-radius:4px;padding:44px;text-align:center;}
+.don-card .ai{font-size:3.5rem;margin-bottom:14px;}
+.don-card h3{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--goldt);margin-bottom:11px;}
+.don-card .dp{font-size:0.85rem;color:rgba(255,248,249,0.48);line-height:1.8;margin-bottom:28px;}
+.amts{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;justify-content:center;}
+.amt{background:transparent;border:1px solid rgba(212,168,67,0.38);color:var(--goldt);padding:7px 18px;border-radius:2px;cursor:pointer;font-family:'Josefin Sans',sans-serif;font-size:0.78rem;font-weight:600;transition:all 0.2s;}
+.amt:hover,.amt.act{background:var(--gold);color:var(--dark);}
+.cam-row{margin-bottom:18px;}
+.cam-row input{width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(212,168,67,0.28);color:white;padding:10px 14px;border-radius:2px;font-family:'Cormorant Garamond',serif;font-size:1rem;outline:none;}
+.ap-btn{background:#000;color:white;padding:14px 40px;border:none;border-radius:8px;font-size:1rem;cursor:pointer;display:inline-flex;align-items:center;gap:9px;font-weight:500;box-shadow:0 4px 18px rgba(0,0,0,0.4);transition:transform 0.2s;margin-bottom:0;}
+.ap-btn:hover{transform:translateY(-2px);}
+.divider{display:flex;align-items:center;gap:12px;margin:18px 0;color:rgba(255,248,249,0.25);font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;font-family:'Josefin Sans',sans-serif;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,0.1);}
+.pp-btn{background:linear-gradient(135deg,#003087,#009cde);color:white;padding:14px 40px;border:none;border-radius:8px;font-size:0.9rem;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font-weight:700;box-shadow:0 4px 18px rgba(0,156,222,0.35);text-decoration:none;font-family:'Josefin Sans',sans-serif;letter-spacing:0.05em;transition:transform 0.2s;}
+.pp-btn:hover{transform:translateY(-2px);}
+/* FOOTER */
+footer{position:relative;z-index:1;background:rgba(0,0,0,0.65);border-top:1px solid rgba(233,30,140,0.18);padding:56px 40px 36px;text-align:center;}
+.f-logo{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;color:var(--goldt);margin-bottom:6px;}
+.f-tag{font-size:0.62rem;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,248,249,0.28);margin-bottom:36px;font-family:'Josefin Sans',sans-serif;}
+.f-links{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-bottom:16px;}
+.f-links a{font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,248,249,0.4);text-decoration:none;transition:color 0.3s;font-family:'Josefin Sans',sans-serif;}
+.f-links a:hover{color:var(--pk);}
+.f-domain{font-size:0.7rem;color:var(--pkm);letter-spacing:0.2em;margin-bottom:10px;font-family:'Josefin Sans',sans-serif;}
+.f-copy{font-size:0.6rem;color:rgba(255,248,249,0.18);letter-spacing:0.08em;font-family:'Josefin Sans',sans-serif;}
+/* TOAST */
+.toast{position:fixed;bottom:28px;right:28px;z-index:9999;background:linear-gradient(135deg,var(--pkd),#8e0038);color:white;padding:14px 26px;border-radius:4px;font-size:0.78rem;box-shadow:0 8px 28px rgba(0,0,0,0.4);transform:translateX(130%);transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);font-family:'Josefin Sans',sans-serif;}
+.toast.show{transform:translateX(0);}
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(38px);transition:opacity 0.7s,transform 0.7s;}
+.reveal.vis{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="orb o3"></div><div class="orb o4"></div>
+  <div class="lines"></div>
+</div>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mobNav">
+  <button class="mob-close" onclick="toggleNav()">✕</button>
+  <a href="#bio" onclick="toggleNav()">About</a>
+  <a href="#words" onclick="toggleNav()">Daily Word</a>
+  <a href="#events" onclick="toggleNav()">Events</a>
+  <a href="#booking" onclick="toggleNav()">Book</a>
+  <a href="#prayer" onclick="toggleNav()">Prayer</a>
+  <a href="#socials" onclick="toggleNav()">Connect</a>
+  <a href="#merch" onclick="toggleNav()">Shop</a>
+  <a href="#account" onclick="toggleNav()">Join</a>
+  <a href="#donate" onclick="toggleNav()">Give</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Apostle <span>Cametriss Shenelle</span> <small>&nbsp;· cametrissshenelle.com</small></div>
+  <ul class="nav-links">
+    <li><a href="#bio">About</a></li>
+    <li><a href="#words">Daily Word</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#booking">Book</a></li>
+    <li><a href="#prayer">Prayer</a></li>
+    <li><a href="#socials">Connect</a></li>
+    <li><a href="#merch">Shop</a></li>
+    <li><a href="#account">Join</a></li>
+    <li><a href="#donate">Give</a></li>
+  </ul>
+  <a href="https://forms.gle/TnBkEFq1XexFFhmT6" target="_blank" class="nav-btn">Book Now</a>
+  <button class="mob-btn" onclick="toggleNav()">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-img"></div>
+  <div class="badge">✦ Anointed · Appointed · Empowered ✦</div>
+  <h1><span class="nl">Cametriss Shenelle</span><span class="ml">Ministries</span></h1>
+  <p class="hero-sub">Walking in the fullness of purpose — bringing breakthrough, healing, and the prophetic word to every nation.</p>
+  <div class="hero-btns">
+    <a href="https://calendar.app.google/RYFXmvA2VoxLDdG47" target="_blank" class="btn-p">Schedule an Appointment</a>
+  </div>
+  <div class="scroll-wrap"><div class="scroll-line"></div>Scroll</div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>He who began a good work in you will complete it</span>
+    <span>You are fearfully and wonderfully made</span>
+    <span>Greater is He that is in you</span>
+    <span>The Lord is your strength and your song</span>
+    <span>All things work together for good</span>
+    <span>You are the head and not the tail</span>
+    <span>No weapon formed against you shall prosper</span>
+    <span>She is clothed in strength and dignity</span>
+    <span>He who began a good work in you will complete it</span>
+    <span>You are fearfully and wonderfully made</span>
+    <span>Greater is He that is in you</span>
+    <span>The Lord is your strength and your song</span>
+    <span>All things work together for good</span>
+    <span>You are the head and not the tail</span>
+    <span>No weapon formed against you shall prosper</span>
+    <span>She is clothed in strength and dignity</span>
+  </div>
+</div>
+
+<!-- BIO -->
+<section id="bio">
+  <div class="si">
+    <div class="bio-grid reveal">
+      <div class="bio-img-wrap">
+        <div class="bio-ph" id="bioWrap">
+          <input type="file" accept="image/*" onchange="loadBio(event)">
+          <span class="icon">📸</span>
+          <span class="txt">Click to Upload Your Photo</span>
+        </div>
+        <div class="acc-tl"></div><div class="acc-br"></div>
+      </div>
+      <div>
+        <div class="slabel">✦ About the Apostle</div>
+        <h2 class="stitle">Apostle Cametriss <em>Shenelle Weeden</em></h2>
+        <p class="sbody">Apostle Cametriss Shenelle Weeden is a passionate preacher, teacher, and servant Apostle of Kingdom Deliverance International Ministries, where she serves alongside her husband, Apostle Jermaine Weeden. With 24 years in ministry, she carries a deep commitment to seeing lives transformed through prayer, prophetic teaching, and the uncompromised Word of God.</p>
+        <p class="sbody" style="margin-top:16px;">Apostle Cametriss has a special burden for women and is devoted to helping them grow spiritually, discover their God-given identity, and walk confidently in their purpose. Through preaching, mentoring, writing, and hosting the <em style="color:var(--goldt);">Divinely Hher Podcast</em>, she encourages believers to develop a consistent prayer life and cultivate a deeper relationship with God.</p>
+        <p class="sbody" style="margin-top:16px;">In addition to her ministry work, Apostle Cametriss actively serves in the marketplace as a fragrance chemist, certified lash technician, and makeup artist, using creativity and entrepreneurship as another avenue to inspire and uplift women. She believes faith should impact every sphere of life, including business and personal development.</p>
+        <p class="sbody" style="margin-top:16px;">Known for her motherhood of 3, Godly femininity, authenticity, prophetic insight, and heartfelt delivery, Apostle Cametriss carries a message of restoration, identity, and spiritual empowerment. Her greatest desire is to see God's people healed, whole, and boldly walking in the purpose He has ordained for their lives.</p>
+        <div class="sig">Apostle Cametriss Shenelle Weeden</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAILY WORD -->
+<section id="words">
+  <div class="si" style="text-align:center;">
+    <div class="reveal">
+      <div class="slabel">✦ Words of Confirmation</div>
+      <h2 class="stitle" style="margin:0 auto 44px;">Today's <em>Declaration</em></h2>
+    </div>
+    <div class="wcard reveal">
+      <div class="w-date" id="wDate"></div>
+      <p class="w-verse" id="wVerse"></p>
+      <p class="w-ref" id="wRef"></p>
+      <div class="w-nav">
+        <button onclick="prevV()">←</button>
+        <button onclick="nextV()">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="si">
+    <div class="reveal">
+      <div class="slabel">✦ Upcoming Events</div>
+      <h2 class="stitle">Experience the <em>Anointing</em></h2>
+    </div>
+    <div class="ev-grid reveal">
+      <div class="ev-card">
+        <div class="ev-img">🔥
+          <button class="ev-upbtn">+ Photo</button>
+          <input type="file" accept="image/*" onchange="loadEvImg(event,this)">
+        </div>
+        <div class="ev-body">
+          <div class="ev-date">April 16, 2026 · 7:00 PM</div>
+          <h3 class="ev-title">Prophetic Flame Conference — "Stirring Up The Fire"</h3>
+          <p class="ev-loc">📍 Everlasting Life Church International · Jonesboro, AR</p>
+          <p class="ev-note">Intercessory Prayer 6:30 PM every night</p>
+          <a href="https://forms.gle/YuYTBTiHJjVh3Bet6" target="_blank" class="btn-p" style="display:block;text-align:center;margin-top:18px;padding:12px;font-size:0.65rem;">Reserve Your Seat</a>
+        </div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-img">🙌
+          <button class="ev-upbtn">+ Photo</button>
+          <input type="file" accept="image/*" onchange="loadEvImg(event,this)">
+        </div>
+        <div class="ev-body">
+          <div class="ev-date">April 12, 2026 · 11:30 AM</div>
+          <h3 class="ev-title">Sunday Morning Worship Service</h3>
+          <p class="ev-loc">📍 First Missionary Baptist Miracle Church · Dell, AR</p>
+          <a href="https://forms.gle/YuYTBTiHJjVh3Bet6" target="_blank" class="btn-p" style="display:block;text-align:center;margin-top:18px;padding:12px;font-size:0.65rem;">Reserve Your Seat</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="si">
+    <div class="reveal" style="text-align:center;">
+      <div class="slabel">✦ Book Apostle Cametriss Shenelle</div>
+      <h2 class="stitle">Schedule Your <em>Appointment</em></h2>
+      <p class="sbody" style="margin:0 auto;text-align:center;">Ready to bring a powerful, Spirit-filled word to your church, conference, or event?</p>
+    </div>
+    <div class="fcard reveal">
+      <div id="bkForm">
+        <div class="fg">
+          <div class="fgr"><label>Your Full Name *</label><input id="bN" placeholder="First & Last Name"></div>
+          <div class="fgr"><label>Event Name *</label><input id="bE" placeholder="Revival, Conference, Sunday Service..."></div>
+          <div class="fgr"><label>Event Date *</label><input type="date" id="bD"></div>
+          <div class="fgr"><label>Event Type</label>
+            <select id="bT">
+              <option value="">— Select Event Type —</option>
+              <option>Sunday Morning Service</option><option>Revival / Crusade</option>
+              <option>Women's Conference</option><option>Men's Conference</option>
+              <option>Youth Service</option><option>Corporate Prayer</option>
+              <option>Workshop / Seminar</option><option>Other</option>
+            </select>
+          </div>
+          <div class="fgr"><label>Contact Email *</label><input type="email" id="bEM" placeholder="contact@yourministry.org"></div>
+          <div class="fgr"><label>Contact Phone *</label><input type="tel" id="bP" placeholder="(555) 000-0000"></div>
+          <div class="fgr full"><label>Event Location</label><input id="bL" placeholder="City, State or Virtual"></div>
+          <div class="fgr full"><label>Additional Details</label><textarea id="bDt" placeholder="Tell us more about your event..."></textarea></div>
+        </div>
+        <div style="text-align:center;margin-top:28px;">
+          <button class="btn-p" onclick="submitBooking()" style="padding:17px 56px;">Submit Booking Request</button>
+        </div>
+      </div>
+      <div class="f-success" id="bkSuccess">
+        <div class="ck">🌸</div>
+        <p>Your booking request has been received!</p>
+        <p style="font-size:0.85rem;color:rgba(255,248,249,0.45);margin-top:10px;font-family:'Josefin Sans',sans-serif;">We will be in touch within 2–3 business days.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRAYER -->
+<section id="prayer">
+  <div class="si">
+    <div class="reveal" style="text-align:center;">
+      <div class="slabel">✦ Prayer Wall</div>
+      <h2 class="stitle">Submit Your <em>Prayer Request</em></h2>
+    </div>
+    <div class="pcard reveal">
+      <p class="pintro">"The effective, fervent prayer of a righteous man avails much." — James 5:16</p>
+      <div class="plist" id="pList"></div>
+      <div class="fg">
+        <div class="fgr"><label>Your Name</label><input id="pN" placeholder="First Name or Anonymous"></div>
+        <div class="fgr"><label>Category</label>
+          <select id="pC">
+            <option value="">— Select —</option>
+            <option>Healing &amp; Health</option><option>Financial Breakthrough</option>
+            <option>Family &amp; Relationships</option><option>Salvation</option>
+            <option>Direction &amp; Purpose</option><option>Deliverance</option><option>General Prayer</option>
+          </select>
+        </div>
+        <div class="fgr full"><label>Your Prayer Request *</label><textarea id="pR" placeholder="Share what's on your heart..." rows="4"></textarea></div>
+      </div>
+      <div style="text-align:center;margin-top:22px;">
+        <button class="btn-p" onclick="submitPrayer()">Submit Prayer Request 🙏</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIALS -->
+<section id="socials">
+  <div class="si" style="text-align:center;">
+    <div class="reveal">
+      <div class="slabel">✦ Connect With Us</div>
+      <h2 class="stitle">Follow the <em>Journey</em></h2>
+    </div>
+    <div class="soc-grid reveal">
+      <a href="https://www.facebook.com/share/14Vn9PGosZL/?mibextid=wwXIfr" target="_blank" class="soc-card">
+        <span class="soc-icon">📘</span>
+        <div class="soc-name">Facebook</div>
+        <div class="soc-handle">Cametriss Shenelle</div>
+      </a>
+      <a href="https://www.tiktok.com/@cametrissshenelle?_r=1&_t=ZT-9552CjEx6R3" target="_blank" class="soc-card">
+        <span class="soc-icon">🎵</span>
+        <div class="soc-name">TikTok</div>
+        <div class="soc-handle">@cametrissshenelle</div>
+      </a>
+      <a href="https://www.instagram.com/cametrissshenelle?igsh=MW0wbDlzcTdtYWw2aA%3D%3D&utm_source=qr" target="_blank" class="soc-card">
+        <span class="soc-icon">📸</span>
+        <div class="soc-name">Instagram</div>
+        <div class="soc-handle">@cametrissshenelle</div>
+      </a>
+      <a href="https://www.iheart.com/podcast/1333-divinely-hher-285475687?cmp=ios_share&sc=ios_social_share&pr=false&autoplay=true" target="_blank" class="soc-card">
+        <span class="soc-icon">🎙️</span>
+        <div class="soc-name">Podcast</div>
+        <div class="soc-handle">Divinely Hher</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MERCH -->
+<section id="merch">
+  <div class="si">
+    <div class="reveal" style="text-align:center;">
+      <div class="slabel">✦ Kingdom Shop</div>
+      <h2 class="stitle">Wear the <em>Anointing</em></h2>
+    </div>
+    <div class="m-grid reveal">
+      <div class="mcard">
+        <div class="m-img" id="mig1">👕
+          <img id="mimg1" src="" alt="" style="display:none;">
+        </div>
+        <div class="m-body">
+          <div class="m-cat">Apparel</div>
+          <div class="m-name">My Oil Costs</div>
+          <p class="m-desc">Bold statement tee for the anointed woman who knows her worth.</p>
+          <div class="m-sizes">
+            <button class="szo sel" onclick="selSz(this)">S</button>
+            <button class="szo" onclick="selSz(this)">M</button>
+            <button class="szo" onclick="selSz(this)">L</button>
+            <button class="szo" onclick="selSz(this)">XL</button>
+            <button class="szo" onclick="selSz(this)">2X</button>
+          </div>
+          <div class="m-foot">
+            <div class="m-price">$35</div>
+            <a href="https://www.paypal.com/donate/?hosted_button_id=9Y8NEFH9DM68Y" target="_blank" class="m-buy">🛒</a>
+          </div>
+        </div>
+      </div>
+      <div class="mcard">
+        <div class="m-img" id="mig2">👑
+          <img id="mimg2" src="" alt="" style="display:none;">
+        </div>
+        <div class="m-body">
+          <div class="m-cat">Apparel</div>
+          <div class="m-name">Glammed In Glory</div>
+          <p class="m-desc">Crown up and walk in your glory — for the Kingdom woman beautifully set apart.</p>
+          <div class="m-sizes">
+            <button class="szo sel" onclick="selSz(this)">S</button>
+            <button class="szo" onclick="selSz(this)">M</button>
+            <button class="szo" onclick="selSz(this)">L</button>
+            <button class="szo" onclick="selSz(this)">XL</button>
+            <button class="szo" onclick="selSz(this)">2X</button>
+          </div>
+          <div class="m-foot">
+            <div class="m-price">$35</div>
+            <a href="https://www.paypal.com/donate/?hosted_button_id=9Y8NEFH9DM68Y" target="_blank" class="m-buy">🛒</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:36px;padding:28px;background:rgba(233,30,140,0.05);border:1px dashed rgba(233,30,140,0.22);border-radius:4px;" class="reveal">
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:rgba(255,248,249,0.42);">💌 New drops announced first to Kingdom Community members — <a href="#account" style="color:var(--pkm);">Join the list</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ACCOUNT -->
+<section id="account">
+  <div class="si">
+    <div class="reveal" style="text-align:center;">
+      <div class="slabel">✦ Kingdom Community</div>
+      <h2 class="stitle">Join Our <em>Family</em></h2>
+      <p class="sbody" style="margin:0 auto;text-align:center;">Create your free account to receive exclusive content, event updates, daily devotionals, and prayer alerts.</p>
+    </div>
+    <div class="reveal">
+      <div class="a-tabs">
+        <button class="a-tab act" onclick="swTab('signup')">Create Account</button>
+        <button class="a-tab" onclick="swTab('login')">Sign In</button>
+      </div>
+      <div class="a-form vis" id="signupF">
+        <div class="acard">
+          <div class="fg">
+            <div class="fgr"><label>First Name *</label><input id="sF" placeholder="Your First Name"></div>
+            <div class="fgr"><label>Last Name *</label><input id="sL" placeholder="Your Last Name"></div>
+            <div class="fgr full"><label>Email Address *</label><input type="email" id="sE" placeholder="your@email.com"></div>
+            <div class="fgr"><label>Password *</label><input type="password" id="sP" placeholder="Create a password"></div>
+            <div class="fgr"><label>Confirm Password *</label><input type="password" id="sP2" placeholder="Confirm your password"></div>
+            <div class="fgr full"><label>City / State</label><input id="sC" placeholder="Memphis, TN"></div>
+          </div>
+          <div style="text-align:center;margin-top:26px;"><button class="btn-p" onclick="doSignup()" style="padding:16px 52px;">Join the Community ✦</button></div>
+          <div class="perks">
+            <div class="perk"><div class="pi">🙏</div><p>Weekly prophetic words &amp; devotionals delivered to you</p></div>
+            <div class="perk"><div class="pi">🔔</div><p>First access to events, tickets &amp; special announcements</p></div>
+            <div class="perk"><div class="pi">👑</div><p>Exclusive Kingdom community content &amp; resources</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="a-form" id="loginF">
+        <div class="acard">
+          <div class="fg">
+            <div class="fgr full"><label>Email Address</label><input type="email" id="lE" placeholder="your@email.com"></div>
+            <div class="fgr full"><label>Password</label><input type="password" id="lP" placeholder="Your password"></div>
+          </div>
+          <div style="text-align:center;margin-top:22px;"><button class="btn-p" onclick="doLogin()" style="padding:16px 52px;">Sign In</button></div>
+          <p style="text-align:center;margin-top:14px;font-size:0.8rem;color:rgba(255,248,249,0.28);font-family:'Josefin Sans',sans-serif;">Don't have an account? <a href="#" onclick="swTab('signup')" style="color:var(--pkm);">Sign up free</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="mlist" id="mbrList">
+      <div class="mlist-hd">📋 Subscriber List</div>
+      <div id="mbrItems"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section id="donate">
+  <div class="si">
+    <div class="don-inner reveal">
+      <div>
+        <div class="slabel">✦ Sow a Seed</div>
+        <h2 class="stitle">Partner in the <em>Kingdom</em></h2>
+        <p class="sbody">Your seed is an act of faith. Every gift you sow into this ministry goes directly toward spreading the Gospel, funding revival events, and reaching the unreached. God sees every seed you plant, and He is a faithful rewarder.</p>
+        <p class="sbody" style="margin-top:14px;">"Give, and it will be given to you. A good measure, pressed down, shaken together and running over, will be poured into your lap." — Luke 6:38</p>
+      </div>
+      <div class="don-card">
+        <div class="ai">💝</div>
+        <h3>Sow Into the Ministry</h3>
+        <p class="dp">Quick, secure, and seamless. Your generosity fuels the mission.</p>
+        <div class="amts">
+          <button class="amt" onclick="selAmt(this,25)">$25</button>
+          <button class="amt act" onclick="selAmt(this,50)">$50</button>
+          <button class="amt" onclick="selAmt(this,100)">$100</button>
+          <button class="amt" onclick="selAmt(this,500)">$500</button>
+        </div>
+        <div class="cam-row"><input type="number" id="camAmt" placeholder="Custom amount" min="1"></div>
+        <button class="ap-btn" onclick="triggerPay()">🍎 Apple Pay &nbsp;<span id="payAmt">$50</span></button>
+        <div class="divider">or give via</div>
+        <a href="https://www.paypal.com/donate/?hosted_button_id=9Y8NEFH9DM68Y" target="_blank" class="pp-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.99l-.316 2.007a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.217-4.962z"/></svg>
+          Donate with PayPal
+        </a>
+        <p style="margin-top:14px;font-size:0.62rem;color:rgba(255,248,249,0.28);font-family:'Josefin Sans',sans-serif;">Transactions are secure &amp; encrypted</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Apostle Cametriss Shenelle</div>
+  <div class="f-tag">Ministries · Anointed to Transform Nations</div>
+  <div class="f-links">
+    <a href="#bio">About</a><a href="#events">Events</a><a href="#booking">Book</a>
+    <a href="#prayer">Prayer</a><a href="#merch">Shop</a><a href="#account">Join</a><a href="#donate">Give</a>
+    <a href="https://www.facebook.com/share/14Vn9PGosZL/?mibextid=wwXIfr" target="_blank">Facebook</a>
+    <a href="https://www.instagram.com/cametrissshenelle?igsh=MW0wbDlzcTdtYWw2aA%3D%3D&utm_source=qr" target="_blank">Instagram</a>
+    <a href="https://www.tiktok.com/@cametrissshenelle?_r=1&_t=ZT-9552CjEx6R3" target="_blank">TikTok</a>
+    <a href="https://www.iheart.com/podcast/1333-divinely-hher-285475687" target="_blank">Podcast</a>
+  </div>
+  <div class="f-domain">🌐 cametrissshenelle.com</div>
+  <div class="f-copy">© 2026 Apostle Cametriss Shenelle Ministries · All Rights Reserved · Marion, AR</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// REVEAL
+const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis');}),{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// TOAST
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3400);}
+
+// MOBILE NAV
+function toggleNav(){document.getElementById('mobNav').classList.toggle('open');}
+
+// DAILY VERSES
+const vv=[
+  {v:"I can do all things through Christ who strengthens me.",r:"Philippians 4:13"},
+  {v:"For I know the plans I have for you, declares the Lord — plans to prosper you and not to harm you, plans to give you hope and a future.",r:"Jeremiah 29:11"},
+  {v:"The Lord is my shepherd; I shall not want.",r:"Psalm 23:1"},
+  {v:"Trust in the Lord with all your heart and lean not on your own understanding.",r:"Proverbs 3:5"},
+  {v:"Greater is He that is in you than he that is in the world.",r:"1 John 4:4"},
+  {v:"No weapon formed against you shall prosper.",r:"Isaiah 54:17"},
+  {v:"This is the day the Lord has made; we will rejoice and be glad in it.",r:"Psalm 118:24"},
+  {v:"Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.",r:"Joshua 1:9"},
+  {v:"She is clothed in strength and dignity, and she laughs without fear of the future.",r:"Proverbs 31:25"},
+  {v:"God has not given us a spirit of fear, but of power and of love and of a sound mind.",r:"2 Timothy 1:7"},
+];
+let cv=new Date().getDate()%vv.length;
+function renderV(){
+  document.getElementById('wVerse').textContent='"'+vv[cv].v+'"';
+  document.getElementById('wRef').textContent='— '+vv[cv].r;
+  document.getElementById('wDate').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+}
+function nextV(){cv=(cv+1)%vv.length;renderV();}
+function prevV(){cv=(cv-1+vv.length)%vv.length;renderV();}
+renderV();
+
+// BOOKING
+function submitBooking(){
+  const n=document.getElementById('bN').value.trim();
+  const e=document.getElementById('bE').value.trim();
+  const d=document.getElementById('bD').value;
+  const em=document.getElementById('bEM').value.trim();
+  const ph=document.getElementById('bP').value.trim();
+  if(!n||!e||!d||!em||!ph){toast('⚠️ Please complete all required fields.');return;}
+  document.getElementById('bkForm').style.display='none';
+  document.getElementById('bkSuccess').style.display='block';
+  toast('🌸 Booking request submitted!');
+}
+
+// PRAYER
+const prayers=[];
+function renderPrayers(){
+  const l=document.getElementById('pList');
+  if(!prayers.length){l.innerHTML='<p style="text-align:center;color:rgba(255,248,249,0.28);font-size:0.85rem;padding:22px;font-family:Josefin Sans,sans-serif;">Be the first to post a prayer request. You are not alone.</p>';return;}
+  l.innerHTML=prayers.slice().reverse().map(p=>`<div class="pitem"><div style="font-size:1.1rem">🙏</div><div><div class="pn">${p.n} · <span style="color:var(--pkm)">${p.c}</span></div><div class="pt">${p.t}</div></div></div>`).join('');
+}
+function submitPrayer(){
+  const r=document.getElementById('pR').value.trim();
+  if(!r){toast('⚠️ Please write your prayer request.');return;}
+  prayers.push({n:document.getElementById('pN').value||'Anonymous',c:document.getElementById('pC').value||'General Prayer',t:r});
+  document.getElementById('pN').value='';document.getElementById('pC').value='';document.getElementById('pR').value='';
+  renderPrayers();toast('🙏 Prayer request submitted. We are standing with you!');
+}
+renderPrayers();
+
+// DONATE
+let selAm=50;
+function selAmt(b,a){document.querySelectorAll('.amt').forEach(x=>x.classList.remove('act'));b.classList.add('act');selAm=a;document.getElementById('payAmt').textContent='$'+a;document.getElementById('camAmt').value='';}
+document.getElementById('camAmt').addEventListener('input',function(){if(this.value){document.querySelectorAll('.amt').forEach(x=>x.classList.remove('act'));selAm=parseFloat(this.value)||0;document.getElementById('payAmt').textContent='$'+selAm;}});
+function triggerPay(){const a=document.getElementById('camAmt').value||selAm;if(window.ApplePaySession&&ApplePaySession.canMakePayments()){const req={countryCode:'US',currencyCode:'USD',supportedNetworks:['visa','masterCard','amex'],merchantCapabilities:['supports3DS'],total:{label:'CS Ministries',amount:String(a)}};new ApplePaySession(3,req).begin();}else{window.open('https://www.paypal.com/donate/?hosted_button_id=9Y8NEFH9DM68Y','_blank');}}
+
+// MERCH
+function selSz(b){b.closest('.m-sizes').querySelectorAll('.szo').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');}
+
+// ACCOUNT
+const members=[];
+function swTab(t){document.querySelectorAll('.a-tab').forEach(x=>x.classList.remove('act'));document.querySelectorAll('.a-form').forEach(x=>x.classList.remove('vis'));if(t==='signup'){document.querySelectorAll('.a-tab')[0].classList.add('act');document.getElementById('signupF').classList.add('vis');}else{document.querySelectorAll('.a-tab')[1].classList.add('act');document.getElementById('loginF').classList.add('vis');}}
+function doSignup(){const f=document.getElementById('sF').value.trim(),l=document.getElementById('sL').value.trim(),e=document.getElementById('sE').value.trim(),p=document.getElementById('sP').value,p2=document.getElementById('sP2').value;if(!f||!l||!e){toast('⚠️ Please fill in all required fields.');return;}if(p!==p2){toast('⚠️ Passwords do not match.');return;}if(members.find(m=>m.e===e)){toast('✉️ Email already registered!');return;}members.push({n:`${f} ${l}`,e,c:document.getElementById('sC').value,j:new Date().toLocaleDateString()});toast(`✨ Welcome, ${f}! You're part of the family.`);renderMbr();document.getElementById('sF').value='';document.getElementById('sL').value='';document.getElementById('sE').value='';document.getElementById('sP').value='';document.getElementById('sP2').value='';document.getElementById('sC').value='';}
+function doLogin(){const e=document.getElementById('lE').value.trim(),m=members.find(x=>x.e===e);if(m)toast(`✨ Welcome back, ${m.n.split(' ')[0]}!`);else{toast('⚠️ Account not found. Please sign up!');swTab('signup');}}
+function renderMbr(){const ml=document.getElementById('mbrList'),mi=document.getElementById('mbrItems');if(!members.length){ml.style.display='none';return;}ml.style.display='block';mi.innerHTML=members.map(m=>`<div class="mitem"><span>👤 ${m.n} · <span style="color:var(--pkm)">${m.e}</span></span><span style="font-size:0.65rem;color:rgba(255,248,249,0.28)">${m.j}</span></div>`).join('');}
+
+// IMAGE UPLOADS
+function loadBio(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=x=>{const w=document.getElementById('bioWrap');w.querySelector('.icon').style.display='none';w.querySelector('.txt').style.display='none';const i=document.createElement('img');i.src=x.target.result;i.className='uploaded';w.appendChild(i);};r.readAsDataURL(f);}
+function loadEvImg(e,inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=x=>{const c=inp.closest('.ev-img');c.style.backgroundImage=`url(${x.target.result})`;c.style.backgroundSize='cover';c.style.backgroundPosition='center';c.style.fontSize='0';};r.readAsDataURL(f);}
+</script>
+</body>
+</html>
